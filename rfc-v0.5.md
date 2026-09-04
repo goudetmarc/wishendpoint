@@ -260,24 +260,28 @@ target price — is specified by the ZK price-fit protocol
 - OQ3 — Standing-wish pricing power: should the platform reveal to sellers
   *how deep* the standing book is at a price point, or is that information
   leakage against buyers?
-- OQ4 — Cascade vs suspension for cohort-enrolled wishes: cascade preserves
-  liquidity but doubles notification complexity. Measure in the Tokamak
-  before choosing.
+- ~~OQ4 — Cascade vs suspension for cohort-enrolled wishes~~ **CLOSED by
+  measurement** (ml/research/cohort_cascade.py, 2026-09-04, 20k cohorts per
+  cell over a 4×4 sensitivity grid): cascade wins 13/16 cells on buyers
+  served (calibrated cell 66.2% vs 50.4%, median 9 vs 14 days) but loses
+  up to 9.8pts when cohorts are near-certain. Normative resolution: the
+  HYBRID rule — cascade while the cohort is short of min_buyers,
+  suspension the moment it reaches viability. Implemented.
 
 ## 10. Implementation status (RINA, 2026-09-04)
 
 | Dimension | Organ | Status |
 |---|---|---|
-| Conditions storage | `wish_conditions` (`negotiable`, `required_proof_level`) | exists, never read |
-| Conditions in scoring/feed | `opportunities.ts`, `/v1/market/wishes` | absent — gap |
-| Hard-condition guard | offer API | absent — gap |
+| Conditions storage | `wish_conditions` (`negotiable`, `required_proof_level`) | authority — fed by web preset AND v1 agent wishes (ethical_sourcing → hard) |
+| Conditions in scoring/feed | `opportunities.ts`, `/v1/market/wishes` | live — feed carries `conditions[]`, opportunities carry them + 'win on proof' rationale |
+| Hard-condition guard | offer API | live — 409 CONDITION_HARD_DECLINED on `/v1/market/offers`, `/api/offers`, `/api/seller/offers` (E2E 2026-09-04) |
 | Market prior | `resolvePrior`, budget gauge | live in prod |
-| Standing horizon | — | absent (only `urgency_level`) |
-| JIT deposit | `deposit_mandates` + `authorizeFromMandate()` | exists, wired only at creation |
+| Standing horizon | `horizon` (v1) → `specs.horizon` | live — out of the live feed, `?horizon=standing` patient book, MCP field (E2E 2026-09-04) |
+| JIT deposit | `deposit_mandates` + `authorizeFromMandate()` | live — mandate accepted as standing collateral at creation (`deposit: activable`), pre-auth minted just-in-time at acceptance, 402 DEPOSIT_ACTIVATION_FAILED on failure |
 | Pre-auth reconciliation | — | absent — **bug** (see BUGS.md) |
-| Substitution policy | — | absent; substitute band is unconditional |
+| Substitution policy | `specs.substitution_policy` (v1 `product_intent`) | live — per-wish floor in opportunities (strict closes the band), feed exposure, 409 SUBSTITUTION_NOT_ACCEPTED on declared substitutes (E2E 2026-09-04) |
 | Single collateral (bundles/lots) | `create_bundle` guards, `accept_lot_with_cascade` | correct |
-| Single collateral (cohorts) | — | **3 violations** (see BUGS.md) |
+| Single collateral (cohorts) | `cohort-cascade.ts` hybrid rule | live — cascade below min_buyers, suspension at viability; solo acceptance departs the cohort (OQ4 closed by measurement) |
 | Completeness gate | `assessWish` (v0.4 §4quater) | live — natural host for horizon + substitution questions |
 
 The engineering is mostly **protocol wiring of organs that already exist**,
