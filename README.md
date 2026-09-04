@@ -19,6 +19,7 @@ search query, it is demand a seller can safely invest in answering.
 | [RFC v0.2](rfc-v0.2.md) | The pull primitive: wish schema, deposit token, offer flow, ACP extension framing | Draft — April 19, 2026 |
 | [RFC v0.3](rfc-v0.3.md) | Negotiation (counter-offers), push notifications, the deposit rail as a normative component, OAuth discovery | Draft — September 1, 2026 |
 | [RFC v0.4](rfc-v0.4.md) | The supply side: seller API keys, PII-safe demand feed, programmatic and cluster-level offers, seller push events | Draft — September 1, 2026 |
+| [RFC v0.5](rfc-v0.5.md) | The demand side: the wish as a five-dimension contract (conditions/proof, standing wishes + mandate deposits, substitution policy, single-collateral principle) and §8 the agent-first price oracle (price_check) | Draft — September 4, 2026 |
 
 v0.3 and v0.4 fold back what a production reference implementation
 (RINA, private beta) answered: every normative element of the three
