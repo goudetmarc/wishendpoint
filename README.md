@@ -13,10 +13,13 @@ The passage from one to the other is the buyer's engagement.
 
 ## Specification
 
-**Current: [RFC v0.6 (consolidated draft)](rfc-v0.6.md)** — December 13, 2026. It replaces all earlier drafts.
+**Current: [RFC v0.6.1](rfc-v0.6.1.md)** — December 13, 2026. It replaces all earlier drafts.
+
+The reference implementation's matching note (§14.4) is [matching-note-rina.md](matching-note-rina.md).
 
 | Version | Scope | Date |
 |---|---|---|
+| [v0.6.1](rfc-v0.6.1.md) | Resolves the v0.6 editor's notes. Publishing a matching note is a MUST and covers price-ordered displays. | 2026-12-13 |
 | [v0.6](rfc-v0.6.md) | Consolidation of v0.2–v0.5. Adds the declared tier, wall search and joining. Makes the ACP checkout hand-off optional. | 2026-12-13 |
 | [v0.5](rfc-v0.5.md) | The wish as a five-dimension contract; mandate-backed deposits; the price oracle | 2026-09-04 |
 | [v0.4](rfc-v0.4.md) | The supply side: programmatic sellers, demand surface, cluster and bundle offers | 2026-09-01 |
@@ -39,7 +42,7 @@ RINA ([wishrina.com](https://wishrina.com)) implements this specification. It is
 
 ## License
 
-- **Specification text** (rfc-v0.6.md onwards): [CC BY 4.0](LICENSE-CC-BY-4.0). You may share and adapt it, including commercially, with attribution to Marc Goudet.
+- **Specification text** (rfc-v0.6.md onwards, and the matching note): [CC BY 4.0](LICENSE-CC-BY-4.0). You may share and adapt it, including commercially, with attribution to Marc Goudet.
 - **Code samples, JSON examples and schemas**: [Apache 2.0](LICENSE).
 - **Drafts v0.2 to v0.5** were published under Apache 2.0 and remain under it.
 - **Names**: neither license covers "WishEndpoint" or "RINA". See [TRADEMARKS.md](TRADEMARKS.md).

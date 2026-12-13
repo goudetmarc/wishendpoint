@@ -7,6 +7,7 @@ Each `.ots` file is an [OpenTimestamps](https://opentimestamps.org) receipt for 
 | Receipt | Document |
 |---|---|
 | `rfc-v0.2.md.ots` … `rfc-v0.6.md.ots` | `rfc-v0.2.md` … `rfc-v0.6.md` |
+| `rfc-v0.6.1.md.ots`, `matching-note-rina.md.ots` | `rfc-v0.6.1.md`, `matching-note-rina.md` |
 | `README-at-7c678b6.md.ots` | `README.md` as of commit `7c678b6` (`git show 7c678b6:README.md`) |
 
 The expected hashes are in [SHA256SUMS](SHA256SUMS).
@@ -21,4 +22,4 @@ A receipt proves that the document existed no later than the Bitcoin block it is
 
 ## INPI e-Soleau
 
-All the documents above were also deposited with the French Institut National de la Propriété Industrielle on 2026-12-13 at 00:10:31 UTC: deposit **DSO2026050293**, kept until 2046-12-13.
+The documents up to v0.6 (not v0.6.1 nor the matching note) were also deposited with the French Institut National de la Propriété Industrielle on 2026-12-13 at 00:10:31 UTC: deposit **DSO2026050293**, kept until 2046-12-13.
